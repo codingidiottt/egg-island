@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>欢迎登陆蛋岛！</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Outfit:wght@300;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="stage-bg" aria-hidden="true"></div>
+    <div class="ambient" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <h1 class="brand">欢迎登陆蛋岛！</h1>
+      <nav class="tabs" role="tablist">
+        <button class="tab is-active" data-view="stage" type="button">舞台</button>
+        <button class="tab" data-view="draw" type="button">抽卡</button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="view-stage" class="view is-active" aria-label="舞台点歌">
+        <div class="stage-layout">
+          <aside class="stage-side stage-side--left" aria-hidden="true">
+            <p class="hint-panel">点点我的造型吧</p>
+          </aside>
+
+          <div class="stage">
+            <div class="orbit" id="orbit"></div>
+            <div class="egg" aria-hidden="true">
+              <img
+                class="egg-photo"
+                src="./assets/stage/egg.png"
+                alt=""
+                draggable="false"
+              />
+            </div>
+          </div>
+
+          <aside class="stage-side stage-side--right" id="stage-playing">
+            <p class="song-lyric" id="stage-lyric"></p>
+            <p class="song-title" id="stage-title"></p>
+            <p class="song-meta" id="stage-meta" hidden></p>
+          </aside>
+        </div>
+      </section>
+
+      <section id="view-draw" class="view" aria-label="抽表情包卡" hidden>
+        <div class="draw-panel">
+          <p class="draw-lead">抽一张表情包，带走一句歌词</p>
+          <button class="draw-btn" id="draw-btn" type="button">抽卡</button>
+
+          <div class="card-stage" id="card-stage" aria-live="polite">
+            <div class="sticker-card is-empty" id="sticker-card">
+              <p class="card-placeholder">点上面，开一张卡</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <audio id="player" preload="auto"></audio>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
